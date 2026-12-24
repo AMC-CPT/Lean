@@ -37,9 +37,21 @@ example (k : ℝ) (hk : 0 < k) : Series.slow k 0 k = Series.fast k 0 k :=
 
 ## Scope and verification
 
-[Series.lean](Series.lean) imports 32 modules containing 295 named theorems, including intermediate results. [SumDeviations.lean](SumDeviations.lean) supplies the initial centering identity. [SeriesTests.lean](SeriesTests.lean) checks nine examples. The [audit](verify_series.py) compiles each file with warnings treated as errors and inspects the axiom dependencies of every named theorem. It permits only `propext`, `Classical.choice` and `Quot.sound`. The machine-readable report is written to `.lake/verification.json`.
+[Series.lean](Series.lean) imports 45 modules containing 373 named theorems, including intermediate results. [SumDeviations.lean](SumDeviations.lean) supplies the initial centering identity. [SeriesTests.lean](SeriesTests.lean) checks nine examples. The [audit](verify_series.py) compiles each file with warnings treated as errors and inspects the axiom dependencies of every named theorem. It permits only `propext`, `Classical.choice` and `Quot.sound`. The machine-readable report is written to `.lake/verification.json`.
 
-[Normal samples](Series/NormalSample.lean) derives the chi-square law of the residual sum of squares from independent Gaussian observations. This gives the Student statistic and the variance ratio for two independent samples using the [ratio definitions of the t and F laws](Series/Pivots.lean). The likelihood-ratio test of a normal mean with known variance has an exact chi-square law. The general asymptotic Wilks theorem remains open.
+[Normal samples](Series/NormalSample.lean) derives the chi-square law of the residual sum of squares from independent Gaussian observations. This gives the Student statistic and the variance ratio for two independent samples using the [ratio definitions of the t and F laws](Series/Pivots.lean). The likelihood-ratio test of a normal mean with known variance has an exact chi-square law.
+
+## Reading the Wilks proof
+
+In CTDA Theorem 9.1 and PMx Eq. 9.1 the full model has dimension m + q and the null model has dimension m. For every positive number q of independent restrictions, under the null and the conditions below, −2 log of the ratio of likelihood suprema converges in distribution to chi-square with q degrees of freedom.
+
+1. [Regular local models](Series/Wilks.lean) gives `wilks_lan`. In information-normalized coordinates the last q components vanish under the null. The hypotheses include chart coverage, a uniform local quadratic expansion on bounded sets, tightness and attainment of both maxima with high probability, score convergence with independent standard normal tested coordinates, and measurability. An approximation error at most ε gives a statistic error at most 4ε.
+2. [Curvature](Series/WilksSmooth.lean) derives the expansion and localization for continuous concave log likelihoods on the entire local space under uniform directional second derivative conditions. For centered independent, identically distributed scores with identity covariance, [the iid theorems](Series/WilksIID.lean) apply the multivariate CLT in both settings.
+3. [Rejection probabilities](Series/WilksTest.lean) converge to α at a cutoff with chi-square upper tail α. The [location example](Series/LocationLR.lean) starts from sums of squared residuals.
+
+Applications require verification of these hypotheses for the model at hand. Boundary parameters, singular information and nonidentifiability may invalidate the chi-square limit.
+
+Other chapters cover [mixed dosing](Series/ForcedPools.lean), [residence times](Series/Residence.lean), [profile cutoffs](Series/ProfileLimit.lean), [BOIN boundaries](Series/DoseIntervals.lean), [quasi-Newton methods](Series/QuasiNewton.lean), [root finding](Series/RootFinding.lean), [Poisson–gamma mixtures](Series/CountMixture.lean) and [information matrices](Series/Information.lean).
 
 Other proofs include the [unique peak after oral administration](Series/PKDynamics.lean), [Laplace transform uniqueness](Series/LawUniqueness.lean), [beta CDF and binomial tails](Series/BetaTail.lean), [rectangular singular value decomposition](Series/Singular.lean) and [count likelihoods and information](Series/Counts.lean).
 

@@ -32,3 +32,16 @@ public import Series.NormalSample
 public import Series.IntervalSpectrum
 public import Series.PMModels
 public import Series.Counts
+public import Series.Wilks
+public import Series.WilksSmooth
+public import Series.WilksIID
+public import Series.WilksTest
+public import Series.LocationLR
+public import Series.ForcedPools
+public import Series.Residence
+public import Series.ProfileLimit
+public import Series.DoseIntervals
+public import Series.QuasiNewton
+public import Series.RootFinding
+public import Series.CountMixture
+public import Series.Information

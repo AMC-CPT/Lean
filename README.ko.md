@@ -28,11 +28,23 @@ lake env python verify_series.py
 
 ## 확인 범위
 
-[Series.lean](Series.lean)은 32개 모듈의 Lean 정리 295개를 묶습니다. 이 수에는 여러 책이 공유하는 보조정리도 들어갑니다. 기초가 되는 [편차 합 정리](SumDeviations.lean)와 검사 예제 9개는 별도로 관리합니다.
+[Series.lean](Series.lean)은 45개 모듈의 Lean 정리 373개를 묶습니다. 이 수에는 여러 책이 공유하는 보조정리도 들어갑니다. 기초가 되는 [편차 합 정리](SumDeviations.lean)와 검사 예제 9개는 별도로 관리합니다.
 
 [검사 도구](verify_series.py)는 각 파일을 경고도 오류로 처리하는 설정으로 컴파일한 뒤 정리별 공리 의존성을 검사합니다. 허용한 공리는 `propext`, `Classical.choice`, `Quot.sound`입니다. 결과는 `.lake/verification.json`에 저장됩니다.
 
-[정규표본과 피벗](Series/NormalSample.lean)에서는 표본평균과 잔차의 독립성을 이용해 잔차제곱합의 카이제곱 법칙을 유도하고, 이를 이용해 t 통계량과 두 독립 표본의 분산비 분포를 증명합니다. t 분포와 F 분포는 [독립인 확률변수의 비](Series/Pivots.lean)로 정의합니다. 정규평균의 분산을 아는 경우에는 가능도비 통계량의 분포도 정확히 구합니다. 일반 Wilks 정리의 점근분포는 남아 있습니다.
+[정규표본과 피벗](Series/NormalSample.lean)에서는 표본평균과 잔차의 독립성을 이용해 잔차제곱합의 카이제곱 법칙을 유도하고, 이를 이용해 t 통계량과 두 독립 표본의 분산비 분포를 증명합니다. t 분포와 F 분포는 [독립인 확률변수의 비](Series/Pivots.lean)로 정의합니다. 정규평균의 분산을 아는 경우에는 가능도비 통계량의 분포도 정확히 구합니다.
+
+## Wilks 정리 읽기
+
+CTDA 정리 9.1과 PMx 식 9.1의 전체 모형 차원을 m + q, 귀무모형 차원을 m으로 놓습니다. 양의 정수 q는 독립인 제약의 수입니다. 귀무가설 아래에서 두 모형의 가능도 상한의 비에 −2 log를 적용한 통계량이 자유도 q인 카이제곱분포로 수렴합니다.
+
+1. [일반 국소 모형](Series/Wilks.lean)의 `wilks_lan`은 정보행렬에 맞춰 표준화한 좌표에서 귀무모형이 마지막 q개 좌표를 0으로 두는 형태라고 가정합니다. 유계 영역의 균일한 국소 이차근사, 두 최대점의 확률적 유계성, 점수의 분포수렴과 검정 좌표의 독립 표준정규 극한, 통계량의 가측성이 필요합니다. 증명의 핵심은 최대화 전의 근사 오차가 ε 이내이면 통계량의 오차가 4ε 이내라는 부등식입니다.
+2. [미분 조건](Series/WilksSmooth.lean)에서는 전체 국소 좌표 공간에서 연속이고 오목한 로그가능도에 대해 방향별 이차미분의 균일한 수렴으로 이차근사와 최대점 조건을 유도합니다. [독립·동일분포 점수](Series/WilksIID.lean)의 `wilks_iid_lan`과 `wilks_iid`는 평균 0과 단위 공분산에서 다변량 중심극한정리를 적용합니다.
+3. [기각확률](Series/WilksTest.lean)은 카이제곱 꼬리확률이 α인 임계값에서 α로 수렴합니다. [다변량 위치 모형](Series/LocationLR.lean)은 잔차제곱합에서 출발하는 적용 예제입니다.
+
+각 모형에서 이 조건들을 확인해야 합니다. 경계 모수, 특이한 정보행렬, 식별되지 않는 모수에 대해서는 일반적인 카이제곱 결론을 보장하지 않습니다.
+
+다른 장에서는 [2구획 모형의 복합 투여](Series/ForcedPools.lean), [체류시간과 분포용적](Series/Residence.lean), [가능도비 임계값](Series/ProfileLimit.lean), [BOIN 경계](Series/DoseIntervals.lean), [준뉴턴법](Series/QuasiNewton.lean), [근 찾기](Series/RootFinding.lean), [포아송–감마 혼합](Series/CountMixture.lean), [정보행렬](Series/Information.lean)을 다룹니다.
 
 추가로 [경구 투여의 유일한 최대점](Series/PKDynamics.lean), [라플라스 변환의 유일성](Series/LawUniqueness.lean), [베타분포 누적확률과 이항 꼬리합](Series/BetaTail.lean), [직사각행렬의 특이값 분해](Series/Singular.lean), [계수 자료의 로그확률과 정보량](Series/Counts.lean)을 확인할 수 있습니다.
 
