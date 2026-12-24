@@ -28,8 +28,12 @@ lake env python verify_series.py
 
 ## 확인 범위
 
-[Series.lean](Series.lean)은 19개 모듈의 Lean 정리 178개를 묶습니다. 이 수에는 여러 책이 공유하는 보조정리도 들어갑니다. 기초가 되는 [편차 합 정리](SumDeviations.lean)와 검사 예제 9개는 별도로 관리합니다.
+[Series.lean](Series.lean)은 32개 모듈의 Lean 정리 295개를 묶습니다. 이 수에는 여러 책이 공유하는 보조정리도 들어갑니다. 기초가 되는 [편차 합 정리](SumDeviations.lean)와 검사 예제 9개는 별도로 관리합니다.
 
 [검사 도구](verify_series.py)는 각 파일을 경고도 오류로 처리하는 설정으로 컴파일한 뒤 정리별 공리 의존성을 검사합니다. 허용한 공리는 `propext`, `Classical.choice`, `Quot.sound`입니다. 결과는 `.lake/verification.json`에 저장됩니다.
 
-예를 들어 [정규표본의 평균과 표본분산의 독립성](Series/Pivots.lean)은 증명했습니다. 같은 파일의 t 및 F 분포에 관한 명제에는 카이제곱 법칙이 가정으로 들어갑니다. 책별 안내에서 부분 결과와 추가 조건을 구분했습니다. Lean이 확인하는 범위는 선언된 수학 명제입니다. 원문과의 대응, 계산 프로그램의 구현, 임상적 해석에는 별도 검토가 필요합니다.
+[정규표본과 피벗](Series/NormalSample.lean)에서는 표본평균과 잔차의 독립성을 이용해 잔차제곱합의 카이제곱 법칙을 유도하고, 이를 이용해 t 통계량과 두 독립 표본의 분산비 분포를 증명합니다. t 분포와 F 분포는 [독립인 확률변수의 비](Series/Pivots.lean)로 정의합니다. 정규평균의 분산을 아는 경우에는 가능도비 통계량의 분포도 정확히 구합니다. 일반 Wilks 정리의 점근분포는 남아 있습니다.
+
+추가로 [경구 투여의 유일한 최대점](Series/PKDynamics.lean), [라플라스 변환의 유일성](Series/LawUniqueness.lean), [베타분포 누적확률과 이항 꼬리합](Series/BetaTail.lean), [직사각행렬의 특이값 분해](Series/Singular.lean), [계수 자료의 로그확률과 정보량](Series/Counts.lean)을 확인할 수 있습니다.
+
+각 선언에 명시된 가정과 결론이 검증 범위입니다. 보조정리와 서로 공유하는 결과가 있으므로 Lean 선언 수와 교재의 정리 수는 다릅니다. 원문과의 대응, 계산 프로그램의 구현, 임상적 해석에는 별도 검토가 필요합니다.

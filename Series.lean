@@ -19,3 +19,16 @@ public import Series.Expansions
 public import Series.QR
 public import Series.Pivots
 public import Series.Connections
+public import Series.PKDynamics
+public import Series.PKExposure
+public import Series.Compartments
+public import Series.DoseResponse
+public import Series.Inference
+public import Series.TrialDesign
+public import Series.LawUniqueness
+public import Series.BetaTail
+public import Series.Singular
+public import Series.NormalSample
+public import Series.IntervalSpectrum
+public import Series.PMModels
+public import Series.Counts
